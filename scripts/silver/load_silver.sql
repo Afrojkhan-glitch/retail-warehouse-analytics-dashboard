@@ -14,10 +14,10 @@ Parameters:
    This stored procedure does not accept any parameters or return any values.
   
 */
------------------------------------------------------------------------------
--- INSERTING INTO TABLE silver.customers
---_----------------------------------------------------------------------------
 SET FOREIGN_KEY_CHECKS = 0;
+-----------------------------------------------------------------------------
+--1. INSERTING INTO TABLE silver.customers
+-------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.customers' AS status;
 TRUNCATE TABLE silver.customers;
@@ -31,7 +31,7 @@ SELECT
 FROM bronze.customers;
 
 -----------------------------------------------------------------------------
---INSERTING INTO TABLE silver.stores
+--2. INSERTING INTO TABLE silver.stores
 ----------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.stores' AS status;
@@ -45,7 +45,7 @@ SELECT
 FROM bronze.stores;
 
 ----------------------------------------------------------------------------
---INSERTING INTO TABLE silver.products
+--3. INSERTING INTO TABLE silver.products
 ----------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.products' AS status;
@@ -61,7 +61,7 @@ SELECT
 FROM bronze.products;
 
 -----------------------------------------------------------------------------
---INSERTING INTO TABLE silver.employees
+--4. INSERTING INTO TABLE silver.employees
 ----------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.employees' AS status;
@@ -76,7 +76,7 @@ SELECT
 FROM bronze.employees;
 
 --------------------------------------------------------------------------------------
---INSERTING INTO TABLE silver.orders
+--5. INSERTING INTO TABLE silver.orders
 ---------------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.orders' AS status;
@@ -93,7 +93,7 @@ SELECT
 FROM bronze.orders;
 
 --------------------------------------------------------------------------------------------
---INSERTING INTO TABLE silver.order_items
+--6. INSERTING INTO TABLE silver.order_items
 ---------------------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.order_items' AS status;
@@ -110,7 +110,7 @@ SELECT
 FROM bronze.order_items;
 
 -------------------------------------------------------------------------------------------
---INSERTING INTO TABLE silver.payments
+--7. INSERTING INTO TABLE silver.payments
 --------------------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.payments' AS status;
@@ -125,7 +125,7 @@ SELECT
 FROM bronze.payments;
 
 ----------------------------------------------------------------------------------------------
---INSERTING INTO TABLE silver.returns
+--8. INSERTING INTO TABLE silver.returns
 ---------------------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.returns' AS status;
@@ -140,7 +140,7 @@ SELECT
 FROM bronze.returns;
 
 --------------------------------------------------------------------------------------------
---INSERTING INTO TABLE silver.shipments
+--9. INSERTING INTO TABLE silver.shipments
 --------------------------------------------------------------------------------------------
 
 SELECT 'Truncating Table: silver.shipments' AS status;
