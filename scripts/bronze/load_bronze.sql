@@ -1,10 +1,23 @@
+/*
+===============================================================================
+Bronze Layer Ingestion: Bulk Load Source CSVs into Bronze Tables
+===============================================================================
+Script Purpose:
+    This script truncates existing 'bronze' staging tables and bulk-loads fresh 
+    raw data from local CSV datasets into the warehouse landing layer.
+
+Ingestion Actions:
+    - Truncates target bronze tables for idempotent full-refresh loads.
+    - Executes bulk CSV ingestion (LOAD DATA / BULK INSERT) into each staging table.
+    - Logs load row counts and execution duration for ingestion auditing.
+
+Usage Note:
+    Verify local file paths and secure-file-priv permissions before executing.
+===============================================================================
+*/
 USE retail_store;
 -- Enable local file loading for the active session
 SET GLOBAL local_infile = 1;
-
--- ====================================================================================
--- BRONZE LAYER DATA INGESTION (APPEND ONLY)
--- ====================================================================================
 
 ----------------------------------------------------------------------------------------
 --1.  Load customers
