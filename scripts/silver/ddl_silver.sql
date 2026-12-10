@@ -1,12 +1,20 @@
 /*
 ===============================================================================
-DDL Scripts Silver Tables
+Silver Layer DDL: Cleansed & Standardized Tables (silver.*)
 ===============================================================================
 Script Purpose:
-    This script creates tables in the 'silver' schema, dropping existing tables
-    if they already exists
-    Run this script to re-define the DDL structure of 'silver' tables
-================================================================================
+    This script drops and recreates all cleansed, typed, and standardized tables 
+    in the 'silver' schema to prepare structured data for Gold dimensional modeling.
+
+Layer Role:
+    - Cleansed & Conformed Integration Layer (typed columns, enforced primary keys, 
+      and standardized business entities).
+    - Adds audit metadata columns (e.g., dwh_create_date) to track warehouse load lineage.
+
+Warning:
+    Running this script drops and recreates existing 'silver' tables and clears 
+    all previously transformed records.
+===============================================================================
 */
 
 CREATE TABLE IF NOT EXISTS silver.customers (
