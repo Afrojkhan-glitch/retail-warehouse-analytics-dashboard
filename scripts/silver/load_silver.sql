@@ -1,18 +1,17 @@
 /*
-===========================================================================
-Stored Procedure: Load silver Layer(Bronze -> Silver)
-===========================================================================
+===============================================================================
+Silver Layer Transformation: Cleanse & Load Bronze Data into Silver Tables
+===============================================================================
 Script Purpose:
-    This stored procedure performs the ETL(Extract, Trandform, Load) process to
-    populate the 'silver' schema tables from the 'bronze' schema.
-Action Performed:
- - Truncate Silver Tales.
- - Inserts transformed and cleaned data from Bronze into Silver Tables
+    This script executes ETL transformations to cleanse, deduplicate, standardize, 
+    and load raw records from 'bronze' staging tables into the 'silver' layer.
 
-Parameters:
-   None,
-   This stored procedure does not accept any parameters or return any values.
-  
+Transformation Actions:
+    - Truncates target silver tables for idempotent full-refresh loads.
+    - Trims whitespace, normalizes text casing, and standardizes categorical codes.
+    - Casts raw strings to strict DATE/TIMESTAMP/DECIMAL types and handles NULLs.
+    - Deduplicates primary keys and filters corrupted or invalid source records.
+===============================================================================
 */
 USE retail_store;
 
