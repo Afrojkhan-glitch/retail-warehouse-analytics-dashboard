@@ -1,3 +1,18 @@
+/*
+===============================================================================
+Gold Layer Transformation: Populate Dimension & Fact Tables (gold.*)
+===============================================================================
+Script Purpose:
+    This script transforms and loads cleansed records from the 'silver' schema 
+    into the 'gold' star schema dimension and fact tables.
+
+Transformation Actions:
+    - Truncates target gold tables for idempotent full-refresh loads.
+    - Generates surrogate keys and resolves foreign-key lookups across dimensions.
+    - Computes derived business metrics (e.g., net revenue, balance due, SLA flags) 
+      and populates core fact tables.
+===============================================================================
+*/
 USE retail_store;
 
 SET FOREIGN_KEY_CHECKS = 0;
