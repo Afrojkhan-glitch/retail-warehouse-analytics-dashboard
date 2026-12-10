@@ -89,6 +89,7 @@ retail-warehouse-analytics-dashboard/
 │   └── quality_checks_gold.sql              # Star schema key, orphan & Silver-to-Gold reconciliation checks
 ├── LICENSE                                  # MIT License
 └── README.md                                # Project documentation
+```
 
 ## About Me
 
