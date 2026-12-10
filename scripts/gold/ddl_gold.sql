@@ -1,12 +1,21 @@
 /*
 ===============================================================================
-DDL Scripts Gold Tables
+Gold Layer DDL: Star Schema Dimension & Fact Tables (gold.*)
 ===============================================================================
 Script Purpose:
-    This script creates tables in the 'gold' schema, dropping existing tables
-    if they already exists
-    Run this script to re-define the DDL structure of 'gold' tables
-================================================================================
+    This script drops and recreates all analytical dimension (dim_*) and 
+    fact (fact_*) tables in the 'gold' schema to establish a star schema 
+    optimized for business intelligence and executive reporting.
+
+Layer Role:
+    - Analytics-Ready Dimensional Model (surrogate keys, conformed dimensions, 
+      and business-aligned fact tables).
+    - Enforces grain clarity across orders, payments, shipments, and returns.
+
+Warning:
+    Running this script drops and recreates existing 'gold' tables and wipes 
+    all previously loaded analytical records.
+===============================================================================
 */
 CREATE TABLE IF NOT EXISTS gold.dim_customers (
     customer_id INT PRIMARY KEY,
