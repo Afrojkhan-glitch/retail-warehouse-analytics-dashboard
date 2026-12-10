@@ -1,11 +1,18 @@
 /*
-==============================================================================
-DDL Scripts: Create Bronze Tables
-==============================================================================
-Scripts Purpose:
-    This scripts create table in the 'bronze' schema, dropping existing tables 
-    if they already exists.
-    Run this script to re-define the DDL structure of 'bronze' Tables
+===============================================================================
+Bronze Layer DDL: Raw Source Tables (bronze.*)
+===============================================================================
+Script Purpose:
+    This script drops and recreates all raw staging tables in the 'bronze' 
+    schema to mirror incoming CSV source files prior to cleansing or validation.
+
+Layer Role:
+    - Raw Ingestion Landing Zone (1:1 structural copy of source extracts).
+    - No business transformations, deduplication, or foreign-key constraints applied.
+
+Warning:
+    Running this script truncates/drops existing 'bronze' tables and wipes 
+    previously ingested raw records.
 ===============================================================================
 */
 CREATE TABLE IF NOT EXISTS bronze.customers (
