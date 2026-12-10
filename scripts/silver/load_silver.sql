@@ -14,6 +14,8 @@ Parameters:
    This stored procedure does not accept any parameters or return any values.
   
 */
+USE retail_store;
+
 SET FOREIGN_KEY_CHECKS = 0;
 -----------------------------------------------------------------------------
 --1. INSERTING INTO TABLE silver.customers
