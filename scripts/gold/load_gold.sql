@@ -1,4 +1,4 @@
-USE reatil_store;
+USE retail_store;
 
 SET FOREIGN_KEY_CHECKS = 0;
 -------------------------------------------------------------------------------
