@@ -1,8 +1,12 @@
 # Retail Warehouse Analytics & BI Dashboard (`retail_store`)
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![SQL](https://img.shields.io/badge/SQL-Data%20Warehouse-blue.svg)
-![BI](https://img.shields.io/badge/BI-Tableau-orange.svg)
+# Retail Warehouse Analytics & BI Dashboard (`retail_store`)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![SQL](https://img.shields.io/badge/SQL-Data%20Warehouse-blue.svg)](scripts)
+[![Tableau](https://img.shields.io/badge/BI-Tableau-orange.svg)](https://public.tableau.com/app/profile/afroj.khan/viz/RetailWarehouseProject/Dashboard2?publish=yes)
+
+**Interactive Dashboard:** [View Retail Warehouse Dashboard on Tableau Public](https://public.tableau.com/app/profile/afroj.khan/viz/RetailWarehouseProject/Dashboard2?publish=yes)
 
 An end-to-end **SQL Data Warehouse & Business Intelligence** project built on a **Medallion Architecture (`Bronze → Silver → Gold`)** and connected to a **Tableau Dashboard** to monitor retail sales performance, promotion effectiveness, customer retention, product return leakage, fulfillment operations, and order-to-cash reconciliation.
 
@@ -87,3 +91,7 @@ retail-warehouse-analytics-dashboard/
 │   └── quality_checks_gold.sql              # Star schema key, orphan & Silver-to-Gold reconciliation checks
 ├── LICENSE                                  # MIT License
 └── README.md                                # Project documentation
+
+## About Me
+
+Hi, I'm **Afroj Ahmad Khan**, an aspiring Data Analyst who enjoys building data pipelines, writing performant SQL, and turning data into business insights.
