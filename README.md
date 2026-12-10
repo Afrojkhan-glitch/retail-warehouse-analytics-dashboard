@@ -1,6 +1,4 @@
-# Retail Warehouse Analytics & BI Dashboard (`retail_store`)
-
-# Retail Warehouse Analytics & BI Dashboard (`retail_store`)
+## Retail Warehouse Analytics & BI Dashboard (`retail_store`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![SQL](https://img.shields.io/badge/SQL-Data%20Warehouse-blue.svg)](scripts)
