@@ -94,7 +94,7 @@ retail-warehouse-analytics-dashboard/
 │   └── quality_checks_gold.sql              # Star schema key, orphan & Silver-to-Gold reconciliation checks
 ├── LICENSE                                  # MIT License
 └── README.md                                # Project documentation
-
+```
 ## About Me
 
 Hi, I'm **Afroj Ahmad Khan**, an aspiring Data Analyst who enjoys building data pipelines, writing performant SQL, and turning data into business insights.
