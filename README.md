@@ -24,7 +24,7 @@ An end-to-end **SQL Data Warehouse & Business Intelligence** project built on a 
 ---
 
 ## Dashboard Preview
-![Retail Warehouse Analytics Dashboard Preview](assets/retail_warehouse_dashboard.png)
+![Retail Warehouse Analytics Dashboard Preview](assets/Retail_Store%20Dashboard.png)
 
 ---
 
@@ -66,8 +66,6 @@ This project provides:
 [SQL Business Analytics]      [Tableau BI Dashboard]
  15 Queries (Q1–Q15)           Sales, Returns, Fulfillment & Reconciliation
 retail-warehouse-analytics-dashboard/
-├── assets/
-│   └── retail_warehouse_dashboard.png       # High-resolution dashboard screenshot
 ├── datasets/                                # Source CSV extracts for retail_store
 ├── docs/
 │   ├── data_catalog.md                      # Gold layer schema, grain, and column definitions
@@ -96,3 +94,9 @@ retail-warehouse-analytics-dashboard/
 │   └── quality_checks_gold.sql              # Star schema key, orphan & Silver-to-Gold reconciliation checks
 ├── LICENSE                                  # MIT License
 └── README.md                                # Project documentation
+
+## About Me
+
+Hi, I'm **Afroj Ahmad Khan**, an aspiring Data Analyst who enjoys building data pipelines, writing performant SQL, and turning data into business insights.
+
+This project is part of my portfolio, showcasing the SQL skills essential for data analyst roles. 
