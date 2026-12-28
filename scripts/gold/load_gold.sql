@@ -13,7 +13,7 @@ Transformation Actions:
       and populates core fact tables.
 ===============================================================================
 */
-USE DataWarehouse;
+USE retail_store;
 
 SET FOREIGN_KEY_CHECKS = 0;
 -------------------------------------------------------------------------------
