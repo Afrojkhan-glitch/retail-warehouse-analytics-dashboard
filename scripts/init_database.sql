@@ -18,11 +18,11 @@ All data in the database will be permanently deleted. Proceed with caution
 and ensure you have proper backups before running this script.
 */
 
--- Create the 'Datawarehouse' database
+-- Create the 'retail_store' database
 
-CREATE DATABASE DataWarehouse;
+CREATE DATABASE retail_store;
 
-USE DataWarehouse;
+USE retail_store;
 
 
 -- create Schemas
