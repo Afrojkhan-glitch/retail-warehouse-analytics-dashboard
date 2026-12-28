@@ -68,7 +68,7 @@ This project provides:
 retail-warehouse-analytics-dashboard/
 ├── datasets/                                # Source CSV extracts for retail_store
 ├── docs/
-│   ├── data_catalog.md                      # Gold layer schema, grain, and column definitions
+│   ├── data_catlog.md                      # Gold layer schema, grain, and column definitions
 │   └── naming_conventions.md                # Naming standards across schemas, tables, keys & views
 ├── scripts/
 │   ├── bronze/
