@@ -22,7 +22,7 @@ and ensure you have proper backups before running this script.
 
 CREATE DATABASE DataWarehouse;
 
-USE retail_store;
+USE DataWarehouse;
 
 
 -- create Schemas
