@@ -80,7 +80,6 @@ retail-warehouse-analytics-dashboard/
 │   ├── gold/
 │   │   ├── ddl_gold.sql                     # Star schema dimension & fact DDL (gold.*)
 │   │   ├── load_gold.sql                    # Dimension & fact ETL transformations
-│   │   └── ddl_gold_view.sql                # Semantic reporting views (gold.vw_*)
 │   ├── gold_report/
 │   │   ├── gold.sales_performance.sql       # Sales, discount, and regional revenue reporting
 │   │   ├── gold.customer_360.sql            # Customer order frequency & lifetime spend
