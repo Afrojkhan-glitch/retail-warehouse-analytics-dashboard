@@ -8,7 +8,7 @@
 
 An end-to-end **SQL data warehouse and BI project**. Twelve raw CSV tables (300,000 orders, 600,000 order items, 50,000 customers) are cleaned through a **Bronze → Silver → Gold** pipeline in MySQL, tested with SQL quality checks, and shown in a Tableau dashboard for sales, returns, delivery and payments.
 
-![Dashboard preview](assets/Retail_Store%20Dashboard.png)
+![Dashboard preview](assets/Retail_store%20Dashboard.png)
 
 ---
 
