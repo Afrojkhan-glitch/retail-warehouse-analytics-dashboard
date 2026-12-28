@@ -1,101 +1,120 @@
-## Retail Warehouse Analytics & BI Dashboard (`retail_store`)
+# Retail Warehouse Analytics & BI Dashboard
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![SQL](https://img.shields.io/badge/SQL-Data%20Warehouse-blue.svg)](scripts)
+[![SQL](https://img.shields.io/badge/SQL-MySQL-blue.svg)](scripts)
 [![Tableau](https://img.shields.io/badge/BI-Tableau-orange.svg)](https://public.tableau.com/app/profile/afroj.khan/viz/RetailWarehouseProject/Dashboard2?publish=yes)
 
-**Interactive Dashboard:** [View Retail Warehouse Dashboard on Tableau Public](https://public.tableau.com/app/profile/afroj.khan/viz/RetailWarehouseProject/Dashboard2?publish=yes)
+**Live dashboard:** [View on Tableau Public](https://public.tableau.com/app/profile/afroj.khan/viz/RetailWarehouseProject/Dashboard2?publish=yes)
 
-An end-to-end **SQL Data Warehouse & Business Intelligence** project built on a **Medallion Architecture (`Bronze → Silver → Gold`)** and connected to a **Tableau Dashboard** to monitor retail sales performance, promotion effectiveness, customer retention, product return leakage, fulfillment operations, and order-to-cash reconciliation.
+An end-to-end **SQL data warehouse and BI project**. Twelve raw CSV tables (300,000 orders, 600,000 order items, 50,000 customers) are cleaned through a **Bronze → Silver → Gold** pipeline in MySQL, tested with SQL quality checks, and shown in a Tableau dashboard for sales, returns, delivery and payments.
 
----
-
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Architecture](#architecture)
-- [Repository Structure](#repository-structure)
-- [Data Warehouse Layers & Model](#data-warehouse-layers--model)
-- [Business & Analytical Queries (Q1–Q15)](#business--analytical-queries-q1q15)
-- [Dashboard Preview](#dashboard-preview)
-- [How to Run](#how-to-run)
-- [Documentation & Testing](#documentation--testing)
-- [License](#license)
+![Dashboard preview](assets/Retail_Store%20Dashboard.png)
 
 ---
 
-## Dashboard Preview
-![Retail Warehouse Analytics Dashboard Preview](assets/Retail_Store%20Dashboard.png)
+## Business Problem
 
----
+A retailer has data spread over customers, stores, products, orders, payments, shipments, returns and promotions. Without clean data, reports double-count revenue, hide return losses and miss unpaid orders. This project builds one trusted data model and answers questions on:
 
-## Project Overview
+- Which stores and cities earn the most?
+- How many shipments are late?
+- How much money is returned or unpaid?
+- Do the payments match the orders?
 
-Retail operations generate interconnected data across customers, stores, products, employees, orders, order line items, payments, shipments, returns, and promotions. Without clear grain alignment and reconciliation checks, reporting easily suffers from double-counted revenue, hidden return losses, and unflagged unpaid orders.
+## Key Findings
 
-This project provides:
-- A **3-layer SQL Data Warehouse (`bronze`, `silver`, `gold`)** with DDL and full-refresh ETL scripts.
-- **Automated SQL data quality test suites** for both the Silver and Gold layers.
-- **A star schema (`dim_*`, `fact_*`) and semantic BI views (`vw_*`)** tailored for reporting and reconciliation.
-- **15 structured business and analytical SQL queries (`Q1–Q15`)** covering commercial performance, returns, customer cohorts, fulfillment bottlenecks, and payment reconciliation.
-- **An interactive Tableau dashboard** built directly on the Gold reporting layer.
-
----
+| # | Finding |
+|---|---------|
+| 1 | **Store revenue is uneven.** Mumbai leads with ₹1.17B, then Pune ₹1.02B, Delhi ₹0.79B and Bangalore ₹0.78B. Mumbai earns about 50% more than Bangalore. |
+| 2 | **Customer spending is even across cities** (₹928M to ₹955M per customer city), so the gap between stores does not come from where customers live. |
+| 3 | **One in three shipments is late.** The late shipment rate is **33.29%**. Delivered (18.19K), shipped (18.13K) and late (18.13K) are almost equal. |
+| 4 | **Payments do not reconcile with orders.** Underpaid orders total ₹1.60B and overpaid orders −₹0.63B. Almost no orders are fully matched (₹0.00B). The balance due is ₹1.22B. |
+| 5 | **Refunds total ₹75.96M**, and the dashboard lists the top 7 products by refund value (the largest is about ₹34K). |
 
 ## Architecture
 
 ```text
-[Raw CSV Datasets]
-        │
-        ▼
-┌─────────────────┐
-│  BRONZE LAYER   │  Raw 1:1 staging tables (ddl_bronze.sql, load_bronze.sql)
-└────────┬────────┘
-         │  Trim, type-cast, standardize text/codes, deduplicate keys
-         ▼
-┌─────────────────┐
-│  SILVER LAYER   │  Cleansed & conformed entities (ddl_silver.sql, load_silver.sql)
-└────────┬────────┘  Validated via tests/quality_checks_silver.sql
-         │  Star schema modeling + grain alignment
-         ▼
-┌─────────────────┐
-│   GOLD LAYER    │  Dimensions (dim_*), Facts (fact_*), & Semantic Views (vw_*)
-└────────┬────────┘  Validated via tests/quality_checks_gold.sql
-         │
-         ├─────────────────────────────┐
-         ▼                             ▼
-[SQL Business Analytics]      [Tableau BI Dashboard]
- 15 Queries (Q1–Q15)           Sales, Returns, Fulfillment & Reconciliation
-retail-warehouse-analytics-dashboard/
-├── datasets/                                # Source CSV extracts for retail_store
-├── docs/
-│   ├── data_catalog.md                      # Gold layer schema, grain, and column definitions
-│   └── naming_conventions.md                # Naming standards across schemas, tables, keys & views
-├── scripts/
-│   ├── bronze/
-│   │   ├── ddl_bronze.sql                   # Raw staging table definitions (bronze.*)
-│   │   └── load_bronze.sql                  # Bulk CSV ingestion into bronze.*
-│   ├── silver/
-│   │   ├── ddl_silver.sql                   # Cleansed & typed table definitions (silver.*)
-│   │   └── load_silver.sql                  # ETL cleansing & standardization into silver.*
-│   ├── gold/
-│   │   ├── ddl_gold.sql                     # Star schema dimension & fact DDL (gold.*)
-│   │   ├── load_gold.sql                    # Dimension & fact ETL transformations
-│   ├── gold_report/
-│   │   ├── gold.sales_performance.sql       # Sales, discount, and regional revenue reporting
-│   │   ├── gold.customer_360.sql            # Customer order frequency & lifetime spend
-│   │   ├── gold.fulfillment_operations.sql  # Shipment pipeline & delivery metrics
-│   │   ├── gold.payments_reconciliation.sql # Order-to-cash settlement & balance due tracking
-│   │   └── gold.product_returns_analysis.sql# Product/category return rates & refund losses
-│   ├── EDA_exploration.sql                  # 15 structured business & analytical queries (Q1–Q15)
-│   └── init_database.sql                    # Database and schema initialization script
-├── tests/
-│   ├── quality_checks_silver.sql            # Null, whitespace, casing, duplicate, range & FK checks
-│   └── quality_checks_gold.sql              # Star schema key, orphan & Silver-to-Gold reconciliation checks
-├── LICENSE                                  # MIT License
-└── README.md                                # Project documentation
+[Raw CSV files]
+      │
+      ▼
+ BRONZE   raw 1:1 staging tables
+      │    trim, cast types, standardize text, remove duplicates
+      ▼
+ SILVER   cleaned and conformed tables      ← quality_checks_silver.sql
+      │    star schema modeling
+      ▼
+ GOLD     dim_*, fact_* tables and vw_* reporting views   ← quality_checks_gold.sql
+      │
+      ├──► 15 business SQL queries (Q1–Q15)
+      └──► Tableau dashboard
 ```
-## About Me
 
-Hi, I'm **Afroj Ahmad Khan**, an aspiring Data Analyst who enjoys building data pipelines, writing performant SQL, and turning data into business insights.
+## Dataset
 
-This project is part of my portfolio, showcasing the SQL skills essential for data analyst roles. 
+| Table | Rows | Table | Rows |
+|-------|------|-------|------|
+| orders | 300,000 | order_items | 600,000 |
+| payments | 300,000 | shipments | 300,000 |
+| customers | 50,000 | returns | 30,000 |
+| products | 10,000 | employees | 1,000 |
+| suppliers | 200 | stores | 100 |
+| promotions | 50 | categories | 30 |
+
+## Business Questions (Q1–Q15)
+
+All queries are in `scripts/EDA_exploration.sql`.
+
+- **Sales and promotions (Q1–Q3):** store and city ranking, monthly seasonality, promotion effect on margin
+- **Returns (Q4–Q6):** products with the highest refund loss, return rate by category, return exposure by store
+- **Customers (Q7–Q9, Q13):** revenue concentration (Pareto), one-time vs repeat buyers, high-value customer return risk, cohort retention
+- **Payments and operations (Q10–Q12, Q14–Q15):** unpaid and underpaid cash by store, fulfillment bottlenecks, payment audit
+
+## Data Quality Tests
+
+- `tests/quality_checks_silver.sql`: nulls, blank values, casing, duplicates, ranges and foreign keys
+- `tests/quality_checks_gold.sql`: star schema keys, orphan records and Silver-to-Gold reconciliation
+
+## Repository Structure
+
+```text
+retail-warehouse-analytics-dashboard/
+├── assets/                        # Dashboard screenshot and background
+├── datasets/                      # 12 source CSV files
+├── docs/
+│   ├── data_catalog.md            # Gold layer tables, grain and columns
+│   └── naming_conventions.md
+├── scripts/
+│   ├── init_database.sql          # Creates database and schemas
+│   ├── bronze/                    # ddl_bronze.sql, load_bronze.sql
+│   ├── silver/                    # ddl_silver.sql, load_silver.sql
+│   ├── gold/                      # ddl_gold.sql, load_gold.sql
+│   ├── gold_report/               # Reporting views (sales, customers, fulfillment, payments, returns)
+│   └── EDA_exploration.sql        # Business queries Q1–Q15
+├── tests/                         # Silver and Gold quality checks
+├── LICENSE
+└── README.md
+```
+
+## How to Run
+
+**Requirements:** MySQL 8 with `local_infile` enabled.
+
+1. Run `scripts/init_database.sql` to create the database and the `bronze`, `silver` and `gold` schemas.
+2. Run `scripts/bronze/ddl_bronze.sql`.
+3. In `scripts/bronze/load_bronze.sql`, change the file paths to the folder where you saved the `datasets/` files, then run it.
+4. Run `scripts/silver/ddl_silver.sql`, then `load_silver.sql`.
+5. Run `tests/quality_checks_silver.sql` and check the results.
+6. Run `scripts/gold/ddl_gold.sql`, then `load_gold.sql`.
+7. Run the five scripts in `scripts/gold_report/` to create the reporting views.
+8. Run `tests/quality_checks_gold.sql`, then `scripts/EDA_exploration.sql`.
+
+> `init_database.sql` drops and recreates the database. Do not run it on a database you want to keep.
+
+## Tools
+
+MySQL · SQL (CTEs, window functions, views) · Tableau Public · Git
+
+## Author
+
+**Afroj Ahmad Khan**, aspiring Data Analyst
+GitHub: [Afrojkhan-glitch](https://github.com/Afrojkhan-glitch) · Email: afrojah00@gmail.com
