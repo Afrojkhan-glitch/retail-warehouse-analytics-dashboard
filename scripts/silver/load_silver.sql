@@ -13,7 +13,7 @@ Transformation Actions:
     - Deduplicates primary keys and filters corrupted or invalid source records.
 ===============================================================================
 */
-USE retail_store;
+USE DataWarehouse;
 
 SET FOREIGN_KEY_CHECKS = 0;
 -----------------------------------------------------------------------------
