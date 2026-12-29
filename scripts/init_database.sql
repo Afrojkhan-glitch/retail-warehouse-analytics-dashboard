@@ -20,7 +20,7 @@ and ensure you have proper backups before running this script.
 
 -- Create the 'retail_store' database
 
-CREATE DATABASE retail_store;
+CREATE DATABASE IF NOT EXISTS retail_store;
 
 USE retail_store;
 
