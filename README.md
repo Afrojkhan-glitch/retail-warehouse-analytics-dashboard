@@ -104,7 +104,7 @@ retail-warehouse-analytics-dashboard/
 
 1. Run `scripts/init_database.sql` to create the database and the `bronze`, `silver` and `gold` schemas.
 2. Run `scripts/bronze/ddl_bronze.sql`.
-3. In `scripts/bronze/load_bronze.sql`, change the file paths to the folder where you saved the `datasets/` files, then run it.
+3. From the repository folder, run `mysql --local-infile=1 -u root -p < scripts/bronze/load_bronze.sql`. The script reads the CSV files from the `datasets/` folder.
 4. Run `scripts/silver/ddl_silver.sql`, then `load_silver.sql`.
 5. Run `tests/quality_checks_silver.sql` and check the results.
 6. Run `scripts/gold/ddl_gold.sql`, then `load_gold.sql`.
