@@ -25,11 +25,12 @@ A retailer has data spread over customers, stores, products, orders, payments, s
 
 | # | Finding |
 |---|---------|
-| 1 | **Store revenue is uneven.** Mumbai leads with ₹1.17B, then Pune ₹1.02B, Delhi ₹0.79B and Bangalore ₹0.78B. Mumbai earns about 50% more than Bangalore. |
+| 1 | **Store revenue is uneven.** Total net revenue is **₹3.76B** from 259,233 orders and 49,751 customers. Mumbai leads with ₹1.17B, then Pune ₹1.02B, Delhi ₹0.79B and Bangalore ₹0.78B. Mumbai earns about 50% more than Bangalore. |
 | 2 | **Customer spending is even across cities** (₹928M to ₹955M per customer city), so the gap between stores does not come from where customers live. |
-| 3 | **One in three shipments is late.** The late shipment rate is **33.29%**. Delivered (18.19K), shipped (18.13K) and late (18.13K) are almost equal. |
+| 3 | **One in three shipments is late.** The late shipment rate is **33.32%**. Shipped (86.71K), late (86.38K) and delivered (86.15K) are almost equal. |
 | 4 | **Payments do not reconcile with orders.** Underpaid orders total ₹1.60B and overpaid orders −₹0.63B. Almost no orders are fully matched (₹0.00B). The balance due is ₹1.22B. |
 | 5 | **Refunds total ₹75.96M**, and the dashboard lists the top 7 products by refund value (the largest is about ₹34K). |
+| 6 | **Data quality check.** 13.6% of orders (40,767) have no order items. They carry no sales value, so they are excluded from revenue. |
 
 ## Architecture
 
@@ -59,6 +60,8 @@ A retailer has data spread over customers, stores, products, orders, payments, s
 | products | 10,000 | employees | 1,000 |
 | suppliers | 200 | stores | 100 |
 | promotions | 50 | categories | 30 |
+
+> **Note:** 40,767 of the 300,000 orders (13.6%) have no order items, so they carry no sales value. The Gold layer and the dashboard use the remaining **259,233** orders.
 
 ## Business Questions (Q1–Q15)
 
@@ -108,7 +111,7 @@ retail-warehouse-analytics-dashboard/
 7. Run the five scripts in `scripts/gold_report/` to create the reporting views.
 8. Run `tests/quality_checks_gold.sql`, then `scripts/EDA_exploration.sql`.
 
-> `init_database.sql` drops and recreates the database. Do not run it on a database you want to keep.
+> Run `init_database.sql` on a fresh MySQL server. It fails if the `retail_store` database already exists.
 
 ## Tools
 
